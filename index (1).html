@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Vocabulary - Target 6.0+ Lesson 49</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Inter:wght@400;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --orange: #f97316;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --primary: #2563eb;
+            --correct: #10b981;
+            --incorrect: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Flashcard Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+        }
+
+        /* Flashcard Styles */
+        .card-scene {
+            perspective: 1000px;
+            height: 200px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            text-align: center;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover .card-face {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-front .word {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #000;
+        }
+
+        .card-front .pos {
+            color: var(--orange);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-front .pron {
+            font-family: 'Fira Code', monospace;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .card-back .definition {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .hint-btn {
+            background: none;
+            border: 1px solid #e5e7eb;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .hint-btn:hover {
+            background-color: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        .vietnamese-hint {
+            display: none;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-section h2 {
+            font-family: 'Merriweather', serif;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .quiz-container {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .quiz-container:last-child {
+            border-bottom: none;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .opt-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .opt-btn:hover {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .opt-btn.correct {
+            background-color: #d1fae5;
+            border-color: var(--correct);
+            color: #065f46;
+        }
+
+        .opt-btn.wrong {
+            background-color: #fee2e2;
+            border-color: var(--incorrect);
+            color: #991b1b;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Essential Vocabulary</h1>
+        <p class="subtitle">Target 6.0+ | Lesson 49 Reading</p>
+        <p class="instruction">Click on a card to flip it and reveal the English definition. Use the hint button for the Vietnamese meaning.</p>
+    </header>
+
+    <div class="grid-container" id="flashcard-grid">
+        </div>
+
+    <div class="quiz-section">
+        <h2>Practice Quizzes</h2>
+        <div id="quiz-wrapper">
+            </div>
+    </div>
+
+    <script>
+        const vocabData = [
+            { word: "Acquisition", pos: "NOUN", pron: "/ˌækwɪˈzɪʃn/", en: "The learning or developing of a skill, habit, or quality.", vi: "Sự đạt được, thu nhận" },
+            { word: "Advocate", pos: "VERB", pron: "/ˈædvəkeɪt/", en: "Publicly recommend or support.", vi: "Ủng hộ, biện hộ" },
+            { word: "Hinder", pos: "VERB", pron: "/ˈhɪndə(r)/", en: "Create difficulties for someone or something, resulting in delay or obstruction.", vi: "Cản trở" },
+            { word: "Reproduce", pos: "VERB", pron: "/ˌriːprəˈdjuːs/", en: "Produce a copy or representation of.", vi: "Tái tạo, sao chép" },
+            { word: "Peer", pos: "NOUN", pron: "/pɪə(r)/", en: "A person of the same age, status, or ability as another specified person.", vi: "Người cùng trang lứa" },
+            { word: "Curriculum", pos: "NOUN", pron: "/kəˈrɪkjələm/", en: "The subjects comprising a course of study in a school or college.", vi: "Chương trình giảng dạy" },
+            { word: "Emphasis", pos: "NOUN", pron: "/ˈemfəsɪs/", en: "Special importance, value, or prominence given to something.", vi: "Sự nhấn mạnh" },
+            { word: "Cooperation", pos: "NOUN", pron: "/kəʊˌɒpəˈreɪʃn/", en: "The process of working together to the same end.", vi: "Sự hợp tác" },
+            { word: "Curiosity", pos: "NOUN", pron: "/ˌkjʊəriˈɒsəti/", en: "A strong desire to know or learn something.", vi: "Sự tò mò" },
+            { word: "Promote", pos: "VERB", pron: "/prəˈməʊt/", en: "Support or actively encourage.", vi: "Thúc đẩy" },
+            { word: "Concrete", pos: "ADJ", pron: "/ˈkɒŋkriːt/", en: "Existing in a material or physical form; not abstract.", vi: "Cụ thể" },
+            { word: "Abstract", pos: "ADJ", pron: "/ˈæbstrækt/", en: "Existing in thought or as an idea but not having a physical or concrete existence.", vi: "Trừu tượng" },
+            { word: "Innovative", pos: "ADJ", pron: "/ˈɪnəvətɪv/", en: "Featuring new methods; advanced and original.", vi: "Đổi mới, sáng tạo" },
+            { word: "Assessment", pos: "NOUN", pron: "/əˈsesmənt/", en: "The evaluation or estimation of the nature, quality, or ability of someone or something.", vi: "Sự đánh giá" },
+            { word: "Hostile", pos: "ADJ", pron: "/ˈhɒstaɪl/", en: "Unfriendly; antagonistic.", vi: "Thù địch, chống đối" },
+            { word: "Reliance", pos: "NOUN", pron: "/rɪˈlaɪəns/", en: "Dependence on or trust in someone or something.", vi: "Sự phụ thuộc" },
+            { word: "Evaluate", pos: "VERB", pron: "/ɪˈvæljueɪt/", en: "Form an idea of the amount, number, or value of; assess.", vi: "Đánh giá" },
+            { word: "Authenticity", pos: "NOUN", pron: "/ˌɔːθenˈtɪsəti/", en: "The quality of being real or true.", vi: "Tính xác thực" },
+            { word: "Autonomy", pos: "NOUN", pron: "/ɔːˈtɒnəmi/", en: "The right or condition of self-government; freedom from external control.", vi: "Sự tự chủ" },
+            { word: "Ambiguity", pos: "NOUN", pron: "/ˌæmbɪˈɡjuːəti/", en: "The quality of being open to more than one interpretation; inexactness.", vi: "Sự mơ hồ" }
+        ];
+
+        const quizData = [
+            {
+                q: "1. The _______ of a second language is often easier for young children than for adults.",
+                opts: ["Acquisition", "Reliance", "Ambiguity", "Authenticity"],
+                val: 0
+            },
+            {
+                q: "2. Many educators _______ the use of play-based learning in early childhood education.",
+                opts: ["Hinder", "Reproduce", "Advocate", "Evaluate"],
+                val: 2
+            },
+            {
+                q: "3. A strict focus on learning by heart might _______ the development of creative thinking skills.",
+                opts: ["Promote", "Hinder", "Evaluate", "Reproduce"],
+                val: 1
+            },
+            {
+                q: "4. The current school _______ emphasizes teaching to the test rather than nurturing creativity.",
+                opts: ["Peer", "Curriculum", "Assessment", "Cooperation"],
+                val: 1
+            },
+            {
+                q: "5. Teenagers are often highly influenced by the opinions and behaviors of their _______.",
+                opts: ["Curriculum", "Peers", "Assessments", "Acquisitions"],
+                val: 1
+            },
+            {
+                q: "6. There needs to be a shift in _______ from rote memorization to independent problem-solving.",
+                opts: ["Emphasis", "Ambiguity", "Authenticity", "Reliance"],
+                val: 0
+            },
+            {
+                q: "7. Solving real-world problems brings _______ to learning and increases student motivation.",
+                opts: ["Hostility", "Authenticity", "Curiosity", "Reliance"],
+                val: 1
+            },
+            {
+                q: "8. Giving children the _______ to explore their own ideas is crucial for creative learning.",
+                opts: ["Autonomy", "Cooperation", "Assessment", "Reliance"],
+                val: 0
+            },
+            {
+                q: "9. When faced with a complex issue, engineers often start with a _______ problem before moving to abstract theories.",
+                opts: ["Hostile", "Innovative", "Concrete", "Abstract"],
+                val: 2
+            },
+            {
+                q: "10. Frequent testing and _______ can sometimes make students terrified of taking risks.",
+                opts: ["Assessment", "Curiosity", "Cooperation", "Autonomy"],
+                val: 0
+            }
+        ];
+
+        // Render Flashcards
+        const grid = document.getElementById('flashcard-grid');
+        vocabData.forEach((wordObj, index) => {
+            const scene = document.createElement('div');
+            scene.className = 'card-scene';
+            
+            scene.innerHTML = `
+                <div class="card" onclick="this.classList.toggle('is-flipped')">
+                    <div class="card-face card-front">
+                        <div class="word">${wordObj.word}</div>
+                        <div class="pos">${wordObj.pos}</div>
+                        <div class="pron">${wordObj.pron}</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="definition">${wordObj.en}</div>
+                        <button class="hint-btn" onclick="event.stopPropagation(); document.getElementById('hint-${index}').style.display = 'block'; this.style.display = 'none';">Show Hint</button>
+                        <div class="vietnamese-hint" id="hint-${index}">${wordObj.vi}</div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(scene);
+        });
+
+        // Render Quizzes
+        const quizWrapper = document.getElementById('quiz-wrapper');
+        
+        quizData.forEach((quiz, qIndex) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-container';
+            
+            let optionsHTML = quiz.opts.map((opt, oIndex) => {
+                return `<button class="opt-btn" onclick="checkAnswer(this, ${qIndex}, ${oIndex})">${opt}</button>`;
+            }).join('');
+
+            qDiv.innerHTML = `
+                <div class="question">${quiz.q}</div>
+                <div class="options-grid" id="opts-${qIndex}">
+                    ${optionsHTML}
+                </div>
+                <div class="feedback" id="feedback-${qIndex}"></div>
+            `;
+            quizWrapper.appendChild(qDiv);
+        });
+
+        function checkAnswer(btn, qIndex, oIndex) {
+            const container = document.getElementById(`opts-${qIndex}`);
+            const buttons = container.getElementsByClassName('opt-btn');
+            const feedback = document.getElementById(`feedback-${qIndex}`);
+            
+            // Disable all buttons in this question
+            for(let b of buttons) {
+                b.disabled = true;
+                b.style.cursor = 'default';
+            }
+
+            const targetVal = quizData[qIndex].val;
+
+            if (oIndex === targetVal) {
+                btn.classList.add('correct');
+                feedback.textContent = "Correct!";
+                feedback.style.color = "var(--correct)";
+            } else {
+                btn.classList.add('wrong');
+                buttons[targetVal].classList.add('correct');
+                feedback.textContent = "Incorrect.";
+                feedback.style.color = "var(--incorrect)";
+            }
+            feedback.style.display = "block";
+        }
+    </script>
+</body>
+</html>
